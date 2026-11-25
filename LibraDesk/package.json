@@ -1,0 +1,28 @@
+{
+  "name": "libradesk",
+  "version": "1.0.0",
+  "description": "Offline desktop Library Management System",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build:win": "electron-builder --win nsis",
+    "build:dir": "electron-builder --dir"
+  },
+  "dependencies": {
+    "sql.js": "^1.13.0",
+    "bootstrap-icons": "^1.11.3"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.libradesk.desktop",
+    "productName": "LibraDesk Library Manager",
+    "directories": { "output": "release" },
+    "files": ["main.js", "preload.js", "backend/**/*", "src/**/*", "node_modules/sql.js/**/*", "package.json"],
+    "win": { "target": "nsis", "icon": "src/assets/app-icon.ico" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true }
+  }
+}

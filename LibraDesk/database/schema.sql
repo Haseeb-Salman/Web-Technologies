@@ -1,0 +1,5 @@
+-- LibraDesk local SQLite schema
+CREATE TABLE books (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, author TEXT NOT NULL, isbn TEXT, category TEXT, publisher TEXT, publication_year INTEGER, shelf TEXT, total_copies INTEGER NOT NULL DEFAULT 1, available_copies INTEGER NOT NULL DEFAULT 1, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE members (id INTEGER PRIMARY KEY AUTOINCREMENT, member_code TEXT NOT NULL UNIQUE, full_name TEXT NOT NULL, email TEXT, phone TEXT, department TEXT, address TEXT, joined_on TEXT DEFAULT (date('now')), created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE transactions (id INTEGER PRIMARY KEY AUTOINCREMENT, book_id INTEGER NOT NULL REFERENCES books(id), member_id INTEGER NOT NULL REFERENCES members(id), issued_on TEXT NOT NULL, due_on TEXT NOT NULL, returned_on TEXT, fine_amount REAL DEFAULT 0, status TEXT DEFAULT 'Issued', notes TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
